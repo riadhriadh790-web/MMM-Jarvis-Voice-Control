@@ -48,6 +48,18 @@ To activate the module, you need to add the following data to config.js.
 }
 ````
 
+## Aperçu local (sans MagicMirror)
+
+Le dossier `preview/` contient un banc d'essai statique qui charge le vrai `MMM-Jarvis-Voice-Control.js` et `styleJarvis.css` derrière un shim minimal de MagicMirror. Il permet de rejouer chaque notification Jarvis (mot-clé, réponse, timeout, erreur, commande vocale) et d'observer le widget sans installer MagicMirror ni OpenJarvis.
+
+Depuis la racine du dépôt :
+
+````
+python3 -m http.server 4173
+````
+
+Puis ouvrir `http://localhost:4173/preview/`.
+
 ## USAGE
 
 You can use this with any module by making the following two changes:
