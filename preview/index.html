@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MMM-Jarvis-Voice-Control — Aperçu</title>
+    <meta
+      name="description"
+      content="Banc d'essai statique du module MagicMirror MMM-Jarvis-Voice-Control : déclenchez les évènements Jarvis et observez le miroir."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Condensed:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styleJarvis.css" />
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="mirror" aria-label="Aperçu du miroir MagicMirror">
+        <div class="mirror__top">
+          <p class="mirror__clock" id="clock">--:--</p>
+          <p class="mirror__date" id="date">Chargement…</p>
+        </div>
+        <div class="mirror__module" id="moduleRegion"></div>
+        <p class="mirror__hint">Module MMM-Jarvis-Voice-Control · position bottom_center</p>
+      </section>
+
+      <aside class="panel" aria-labelledby="panelTitle">
+        <header class="panel__header">
+          <p class="panel__eyebrow">Banc d'essai</p>
+          <h1 id="panelTitle">Évènements Jarvis</h1>
+          <p class="panel__lede">
+            Chaque action rejoue une notification envoyée par le plugin Jarvis-MagicMirror au module.
+          </p>
+        </header>
+
+        <section class="group" aria-labelledby="conversationTitle">
+          <h2 id="conversationTitle">Conversation</h2>
+          <div class="row">
+            <button type="button" class="btn btn--primary" data-action="conversation-started">
+              Mot-clé détecté
+            </button>
+            <button type="button" class="btn" data-action="conversation-ended">
+              Conversation terminée
+            </button>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="responseTitle">
+          <h2 id="responseTitle">Réponse vocale</h2>
+          <div class="field">
+            <label for="responseText">Texte prononcé par Jarvis</label>
+            <input id="responseText" type="text" value="Bonjour, je vous écoute." autocomplete="off" />
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn--primary" data-action="response-started">
+              Jarvis parle
+            </button>
+            <button type="button" class="btn" data-action="response-ended">Fin de la réponse</button>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="listeningTitle">
+          <h2 id="listeningTitle">États d'écoute</h2>
+          <div class="row">
+            <button type="button" class="btn" data-action="timeout">Timeout</button>
+            <button type="button" class="btn" data-action="error">Erreur</button>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="commandTitle">
+          <h2 id="commandTitle">Commande vocale</h2>
+          <div class="field">
+            <label for="commandText">Commande reconnue</label>
+            <input id="commandText" type="text" value="start music" autocomplete="off" />
+          </div>
+          <button type="button" class="btn btn--primary" data-action="command">
+            Envoyer VOICE_COMMAND
+          </button>
+        </section>
+
+        <section class="group group--log" aria-labelledby="logTitle">
+          <h2 id="logTitle">Journal</h2>
+          <ol class="log" id="eventLog" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./harness.js"></script>
+    <script src="../MMM-Jarvis-Voice-Control.js"></script>
+    <script>
+      JarvisPreview.start();
+    </script>
+  </body>
+</html>
